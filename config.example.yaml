@@ -1,0 +1,69 @@
+# UniFi Threat Intelligence Configuration
+# Copy this file to config.yaml and fill in your values
+
+unifi:
+  # Your UniFi API Key
+  api_key: "YOUR_API_KEY_HERE"
+  
+  # Your Console ID
+  console_id: "YOUR_CONSOLE_ID"
+  
+  # Your Site ID (usually "default")
+  site_id: "default"
+  
+  # API Base URL
+  api_base_url: "api.ui.com"
+
+threat_intelligence:
+  # IOC Sources - List of URLs to fetch threat intelligence from
+  sources:
+    - name: "FireHOL Level 1"
+      url: "https://raw.githubusercontent.com/firehol/blocklist-ipsets/refs/heads/master/firehol_level1.netset"
+      enabled: true
+  
+  # Network List Configuration
+  network_list_name: "Threat-Intelligence-Blocklist"
+  network_list_description: "Automatically updated threat intelligence IOCs"
+  
+  # Filter Configuration
+  filter:
+    # Skip RFC 1918 private networks (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16)
+    skip_rfc1918: true
+    
+    # Skip other reserved/special ranges
+    skip_reserved: true
+    
+    # Maximum number of entries (UniFi has limits)
+    max_entries: 10000
+
+firewall:
+  # Firewall Rule Configuration
+  rule_prefix: "Block-TI-"
+  rule_action: "DROP"  # DROP or REJECT
+  
+  # Auto-create rules for all zones
+  auto_create_rules: true
+  
+  # Specific zones to manage (leave empty for all zones)
+  managed_zones: []
+  
+  # Rule priority/position
+  rule_position: "before_predefined"  # before_predefined or after_predefined
+
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  
+  # Log file path (leave empty for stdout only)
+  log_file: "unifi_threat_intel.log"
+  
+  # Keep log history (days)
+  log_retention_days: 30
+
+# Operational settings
+operation:
+  # Dry run mode - don't make actual changes
+  dry_run: false
+  
+  # Backup existing configuration before changes
+  backup_enabled: true
